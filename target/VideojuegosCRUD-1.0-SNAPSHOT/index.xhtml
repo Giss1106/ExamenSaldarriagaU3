@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core">
+
+<h:head>
+  <title>Gestión de Videojuegos</title>
+</h:head>
+<h:body>
+  <h2>🎮 Registro de Videojuegos</h2>
+  <h:form>
+    <h:panelGrid columns="2">
+      <h:outputLabel value="Nombre:" />
+      <h:inputText value="#{productoBean.producto.nombre}" required="true"/>
+      <h:outputLabel value="Precio:" />
+      <h:inputText value="#{productoBean.producto.precio}" required="true"/>
+      <h:outputLabel value="Stock:" />
+      <h:inputText value="#{productoBean.producto.stock}" required="true"/>
+      <h:commandButton value="Registrar" action="#{productoBean.registrar}" />
+    </h:panelGrid>
+  </h:form>
+
+  <h2>🎮 Lista de Videojuegos</h2>
+  <h:form>
+    <h:dataTable value="#{productoBean.productos}" var="p" border="1">
+      <h:column><f:facet name="header">ID</f:facet>#{p.id}</h:column>
+      <h:column><f:facet name="header">Nombre</f:facet>#{p.nombre}</h:column>
+      <h:column><f:facet name="header">Precio</f:facet>#{p.precio}</h:column>
+      <h:column><f:facet name="header">Stock</f:facet>#{p.stock}</h:column>
+      <h:column>
+        <f:facet name="header">Acciones</f:facet>
+        <h:commandButton value="Eliminar" action="#{productoBean.eliminar(p.id)}" />
+      </h:column>
+    </h:dataTable>
+  </h:form>
+</h:body>
+</html>
